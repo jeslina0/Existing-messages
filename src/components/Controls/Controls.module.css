@@ -1,0 +1,14 @@
+
+.Controls {
+  padding: 10px;
+}
+
+.Textarea {
+  width: 100%;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: none;
+  overflow: hidden;
+}

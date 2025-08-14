@@ -1,0 +1,47 @@
+import { useRef, useEffect, useMemo } from "react";
+import styles from "./Messages.module.css";
+
+const WELCOME_MESSAGE_GROUP = [
+  {
+    role: "assistant",
+    content: "Hello! How can I assist you right now?",
+  },
+];
+
+export function Messages({ messages }) {
+  const messagesEndRef = useRef(null);
+
+  const messagesGroups = useMemo(
+    () =>
+      messages.reduce((groups, message) => {
+        if (message.role === "user") groups.push([]);
+        groups[groups.length - 1].push(message);
+        return groups;
+      }, []),
+    [messages]
+  );
+
+  useEffect(() => {
+    const lastMessage = messages[messages.length - 1];
+    if (lastMessage?.role === "user") {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages]);
+
+  return (
+    <div className={styles.Messages}>
+      {[WELCOME_MESSAGE_GROUP, ...messagesGroups].map(
+        (groupMessages, groupIndex) => (
+          <div key={groupIndex} className={styles.Group}>
+            {groupMessages.map(({ role, content }, index) => (
+              <div key={index} className={styles.Message} data-role={role}>
+                <div>{content}</div>
+              </div>
+            ))}
+          </div>
+        )
+      )}
+      <div ref={messagesEndRef} />
+    </div>
+  );
+}
